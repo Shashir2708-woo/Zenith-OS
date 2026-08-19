@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --clay-bg: #EEF2F6;
+    --clay-surface: #F6F8FB;
+    --clay-shadow-light: #FFFFFF;
+    --clay-shadow-dark: #CAD3E2;
+  }
+
+  body {
+    background-color: #EEF2F6;
+    color: #1A202C;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Claymorphism Utility Classes */
+@layer components {
+  /* Standard Clay Card */
+  .clay-card {
+    background: #F8FAFD;
+    border-radius: 28px;
+    box-shadow: 10px 12px 24px #CAD4E4, -10px -12px 24px #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .clay-card-hover {
+    transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .clay-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 14px 16px 32px #C1CCD $\times$, 14px 16px 32px #C1CCDC, -14px -16px 32px #FFFFFF;
+  }
+
+  /* Compact Clay Card */
+  .clay-card-sm {
+    background: #F8FAFD;
+    border-radius: 20px;
+    box-shadow: 6px 6px 14px #CED8E6, -6px -6px 14px #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  /* Inset / Sunken Clay Element */
+  .clay-inset {
+    background: #EAF0F6;
+    border-radius: 20px;
+    box-shadow: inset 4px 4px 8px #CAD5E3, inset -4px -4px 8px #FFFFFF;
+  }
+
+  .clay-inset-deep {
+    background: #E5ECF4;
+    border-radius: 24px;
+    box-shadow: inset 6px 6px 12px #C2CFDF, inset -6px -6px 12px #FFFFFF;
+  }
+
+  /* Interactive Clay Button */
+  .clay-btn {
+    background: #F8FAFD;
+    color: #1E293B;
+    border-radius: 9999px;
+    box-shadow: 5px 5px 12px #CCD6E4, -5px -5px 12px #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  .clay-btn:hover {
+    box-shadow: 7px 7px 16px #C5D1E0, -7px -7px 16px #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .clay-btn:active, .clay-btn-pressed {
+    box-shadow: inset 3px 3px 6px #C5D0DE, inset -3px -3px 6px #FFFFFF !important;
+    transform: translateY(1px);
+  }
+
+  /* Primary Accent Clay Button */
+  .clay-btn-primary {
+    background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    border-radius: 9999px;
+    box-shadow: 5px 6px 16px rgba(99, 102, 241, 0.4), -4px -4px 12px #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .clay-btn-primary:hover {
+    background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+    box-shadow: 7px 8px 20px rgba(79, 70, 229, 0.5), -5px -5px 14px #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .clay-btn-primary:active {
+    box-shadow: inset 3px 3px 6px rgba(30, 27, 75, 0.4), inset -3px -3px 6px rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(1px);
+  }
+
+  /* Clay Input */
+  .clay-input {
+    background: #EAF0F6;
+    color: #1E293B;
+    border-radius: 18px;
+    box-shadow: inset 3px 3px 6px #CAD5E3, inset -3px -3px 6px #FFFFFF;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .clay-input:focus {
+    outline: none;
+    border-color: rgba(99, 102, 241, 0.6);
+    box-shadow: inset 3px 3px 6px #CAD5E3, inset -3px -3px 6px #FFFFFF, 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Clay Badge */
+  .clay-badge {
+    background: #F0F4F9;
+    border-radius: 9999px;
+    box-shadow: 3px 3px 7px #D1DBE7, -3px -3px 7px #FFFFFF;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+}
+
+/* Custom Clay Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E9EEF4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4D0DE;
+  border-radius: 9999px;
+  border: 2px solid #E9EEF4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* 3D Clay Orb Spherical Shading */
+.clay-orb-3d {
+  background: radial-gradient(circle at 35% 30%, #A5B4FC 0%, #6366F1 45%, #4338CA 75%, #312E81 100%);
+  box-shadow:
+    0 25px 50px -12px rgba(79, 70, 229, 0.45),
+    inset -12px -12px 25px rgba(30, 27, 75, 0.6),
+    inset 12px 12px 25px rgba(255, 255, 255, 0.65),
+    12px 12px 25px #CAD4E4,
+    -12px -12px 25px #FFFFFF;
+}
+
+.clay-orb-focus {
+  background: radial-gradient(circle at 35% 30%, #6EE7B7 0%, #10B981 45%, #047857 75%, #064E3B 100%);
+  box-shadow:
+    0 25px 50px -12px rgba(16, 185, 129, 0.45),
+    inset -12px -12px 25px rgba(6, 78, 59, 0.6),
+    inset 12px 12px 25px rgba(255, 255, 255, 0.65),
+    12px 12px 25px #CAD4E4,
+    -12px -12px 25px #FFFFFF;
+}
+
+.clay-orb-project {
+  background: radial-gradient(circle at 35% 30%, #FDE68A 0%, #F59E0B 45%, #D97706 75%, #92400E 100%);
+  box-shadow:
+    0 25px 50px -12px rgba(245, 158, 11, 0.45),
+    inset -12px -12px 25px rgba(146, 64, 14, 0.6),
+    inset 12px 12px 25px rgba(255, 255, 255, 0.65),
+    12px 12px 25px #CAD4E4,
+    -12px -12px 25px #FFFFFF;
+}
+
+.clay-orb-planning {
+  background: radial-gradient(circle at 35% 30%, #7DD3FC 0%, #0EA5E9 45%, #0284C7 75%, #075985 100%);
+  box-shadow:
+    0 25px 50px -12px rgba(14, 165, 233, 0.45),
+    inset -12px -12px 25px rgba(7, 89, 133, 0.6),
+    inset 12px 12px 25px rgba(255, 255, 255, 0.65),
+    12px 12px 25px #CAD4E4,
+    -12px -12px 25px #FFFFFF;
+}
+
+.clay-orb-analysis {
+  background: radial-gradient(circle at 35% 30%, #C4B5FD 0%, #8B5CF6 45%, #6D28D9 75%, #4C1D95 100%);
+  box-shadow:
+    0 25px 50px -12px rgba(139, 92, 246, 0.45),
+    inset -12px -12px 25px rgba(76, 29, 149, 0.6),
+    inset 12px 12px 25px rgba(255, 255, 255, 0.65),
+    12px 12px 25px #CAD4E4,
+    -12px -12px 25px #FFFFFF;
+}
+
+.clay-orb-casual {
+  background: radial-gradient(circle at 35% 30%, #FDA4AF 0%, #F43F5E 45%, #BE123C 75%, #881337 100%);
+  box-shadow:
+    0 25px 50px -12px rgba(244, 63, 94, 0.45),
+    inset -12px -12px 25px rgba(136, 19, 55, 0.6),
+    inset 12px 12px 25px rgba(255, 255, 255, 0.65),
+    12px 12px 25px #CAD4E4,
+    -12px -12px 25px #FFFFFF;
+}
